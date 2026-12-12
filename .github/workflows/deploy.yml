@@ -25,11 +25,9 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          # package-lock.json がないため cache: npm を削除
 
       - name: Install dependencies
-        # npm ci から npm install に変更
-        run: npm install
+        run: npm install --legacy-peer-deps
 
       - name: Build static bundle
         run: npm run build
